@@ -1,0 +1,45 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap');
+
+@theme {
+  --color-primary: #1e3325;
+  --color-primary-container: #344a3a;
+  --color-on-primary-container: #a0b9a5;
+  --color-primary-fixed: #d0e9d4;
+  --color-on-primary-fixed: #0b2013;
+  --color-secondary: #466270;
+  --color-secondary-container: #c6e4f4;
+  --color-on-secondary-container: #4a6774;
+  --color-tertiary: #26322a;
+  --color-tertiary-fixed: #d9e6da;
+  --color-surface: #f8faf9;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #f2f4f3;
+  --color-surface-container: #eceeed;
+  --color-surface-container-high: #e6e9e8;
+  --color-surface-container-highest: #e1e3e2;
+  --color-on-surface: #191c1c;
+  --color-on-surface-variant: #424844;
+  --color-outline-variant: #c2c8c2;
+
+  --font-headline: 'Manrope', sans-serif;
+  --font-body: 'Manrope', sans-serif;
+  --font-label: 'Inter', sans-serif;
+}
+
+body {
+  background-color: var(--color-surface);
+  color: var(--color-on-surface);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.custom-shadow {
+  box-shadow: 0 8px 24px rgba(25, 28, 28, 0.04);
+}

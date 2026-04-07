@@ -1,0 +1,84 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "A user of the application.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin", "staff"] },
+        "department": { "type": "string" }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "SOP": {
+      "title": "Standard Operating Procedure",
+      "description": "Hotel rules and procedures for AI to reference.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "trigger": { "type": "string" },
+        "actions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "department": { "type": "string" },
+              "task": { "type": "string" }
+            }
+          }
+        }
+      },
+      "required": ["trigger", "actions"]
+    },
+    "ServiceRequest": {
+      "title": "Service Request",
+      "description": "A request made by a staff member via voice.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "creatorId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "audioData": { "type": "string" },
+        "duration": { "type": "number" },
+        "status": { "type": "string", "enum": ["processing", "received", "resolved"] },
+        "transcription": { "type": "string" },
+        "summary": { "type": "string" },
+        "targetDepartments": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "tasks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "department": { "type": "string" },
+              "description": { "type": "string" },
+              "status": { "type": "string", "enum": ["processing", "received", "resolved"] }
+            }
+          }
+        }
+      },
+      "required": ["id", "creatorId", "createdAt", "status"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "Stores user profiles."
+    },
+    "/sops/{sopId}": {
+      "schema": { "$ref": "#/entities/SOP" },
+      "description": "Stores hotel standard operating procedures."
+    },
+    "/requests/{requestId}": {
+      "schema": { "$ref": "#/entities/ServiceRequest" },
+      "description": "Stores voice service requests."
+    }
+  }
+}

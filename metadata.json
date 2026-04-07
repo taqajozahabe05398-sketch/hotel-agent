@@ -1,0 +1,5 @@
+{
+  "name": "The Sanctuary Staff Portal",
+  "description": "AI-powered staff portal for hotel and resort management with voice task delegation.",
+  "requestFramePermissions": ["microphone"]
+}
